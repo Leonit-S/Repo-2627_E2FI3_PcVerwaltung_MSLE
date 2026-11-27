@@ -1,7 +1,7 @@
 using PCVerwaltung.Classes;
+using System;
 using System.Windows;
 using System.Windows.Controls;
-
 namespace PCVerwaltung
 {
     public partial class PcBuilderView : UserControl
@@ -9,63 +9,65 @@ namespace PCVerwaltung
         public PcBuilderView()
         {
             InitializeComponent();
-            // App stellt Cases, CPUs, Mainboards, PCs bereit
             DataContext = (App)Application.Current;
         }
-
         private void OnSaveClick(object sender, RoutedEventArgs e)
         {
             var selCase = CmbCase.SelectedItem as Case;
             var selMb = CmbMainboard.SelectedItem as Mainboard;
             var selCpu = CmbCpu.SelectedItem as CPU;
             var selRam = CmbRAM.SelectedItem as Ram;
-
-            if (selCase is null || selMb is null || selCpu is null || selRam is null)
+            if (selCase == null || selMb == null ||
+                selCpu == null || selRam == null)
             {
-                MessageBox.Show("Bitte Gehäuse, Mainboard, CPU und RAM auswählen.",
-                                "Auswahl unvollständig",
-                                MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    "Bitte Gehaeuse, Mainboard, CPU und RAM auswaehlen.",
+                    "Auswahl unvollstaendig",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
                 return;
             }
-
-            // Optional: einfache Kompatibilitätsprüfung (Case ↔ Mainboard Formfaktor)
             bool fits = selCase.Formfaktor switch
             {
                 Formfaktor.ATX => true,
-                Formfaktor.MicroATX => selMb.Formfaktor == Formfaktor.MicroATX || selMb.Formfaktor == Formfaktor.MiniITX,
-                Formfaktor.MiniITX => selMb.Formfaktor == Formfaktor.MiniITX,
+                Formfaktor.MicroATX =>
+                    selMb.Formfaktor == Formfaktor.MicroATX ||
+                    selMb.Formfaktor == Formfaktor.MiniITX,
+                Formfaktor.MiniITX =>
+                    selMb.Formfaktor == Formfaktor.MiniITX,
                 _ => false
             };
-
             if (!fits)
             {
-                MessageBox.Show($"Formfaktor nicht kompatibel:\nGehäuse {selCase.Formfaktor} ↔ Board {selMb.Formfaktor}",
-                                "Inkompatibel", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(
+                    $"Formfaktor nicht kompatibel:\nGehäuse {selCase.Formfaktor} - Board {selMb.Formfaktor}",
+                    "Inkompatibel",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
                 return;
             }
-
-            // Optional: CPU↔Mainboard-Sockel prüfen, falls CPU.Sockel existiert
             var cpuSockelProp = typeof(CPU).GetProperty("Sockel");
             if (cpuSockelProp != null)
             {
                 var cpuSockel = cpuSockelProp.GetValue(selCpu);
                 if (!Equals(cpuSockel, selMb.Sockel))
                 {
-                    MessageBox.Show($"Sockel nicht kompatibel:\nCPU {cpuSockel} ↔ Board {selMb.Sockel}",
-                                    "Inkompatibel", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    MessageBox.Show(
+                        $"Sockel nicht kompatibel:\nCPU {cpuSockel} - Board {selMb.Sockel}",
+                        "Inkompatibel",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
                     return;
                 }
             }
-
-            // Speichern
             var pc = new PC(selCase, selCpu, selMb, selRam);
             App.PCs.Add(pc);
-
-            //Damit die PC-Liste aktualisiert wird.
             dgPCs.Items.Refresh();
-
-            MessageBox.Show("PC zur Liste hinzugefügt.", "Gespeichert",
-                            MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(
+                "PC zur Liste hinzugefuegt.",
+                "Gespeichert",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information);
         }
     }
 }

@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "XFBKOF4ehYsiu8E5KyOWQOgE0rNUvynGCnGzccY9HOFrV9VWtf0CLhK/zJ9ZpVEVMy6tBx9FklFuRCpJsQNdhA==",
+  "dgSpecHash": "ACa3YijyjRtf9SjYiE2iYSVe49gkyQD9bRcI9pHL90+Q9Sl94zRV9s8wFZ6tmTWB/0wW98AS/nE74L1Y/Ov7+w==",
   "success": true,
-  "projectFilePath": "C:\\Users\\seymen.yilmaz\\Source\\Repos\\Repo-2627_E2FI3_PcVerwaltung_MSLEE\\PCVerwaltung\\PCVerwaltung.csproj",
+  "projectFilePath": "C:\\Users\\ethan.bountsman\\Source\\Repos\\Repo-2627_E2FI3_PcVerwaltung_MSLE1\\PCVerwaltung\\PCVerwaltung.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\seymen.yilmaz\\.nuget\\packages\\materialdesigncolors\\5.2.1\\materialdesigncolors.5.2.1.nupkg.sha512",
-    "C:\\Users\\seymen.yilmaz\\.nuget\\packages\\materialdesignthemes\\5.2.1\\materialdesignthemes.5.2.1.nupkg.sha512",
-    "C:\\Users\\seymen.yilmaz\\.nuget\\packages\\microsoft.xaml.behaviors.wpf\\1.1.39\\microsoft.xaml.behaviors.wpf.1.1.39.nupkg.sha512"
+    "C:\\Users\\ethan.bountsman\\.nuget\\packages\\materialdesigncolors\\5.2.1\\materialdesigncolors.5.2.1.nupkg.sha512",
+    "C:\\Users\\ethan.bountsman\\.nuget\\packages\\materialdesignthemes\\5.2.1\\materialdesignthemes.5.2.1.nupkg.sha512",
+    "C:\\Users\\ethan.bountsman\\.nuget\\packages\\microsoft.xaml.behaviors.wpf\\1.1.39\\microsoft.xaml.behaviors.wpf.1.1.39.nupkg.sha512"
   ],
   "logs": []
 }

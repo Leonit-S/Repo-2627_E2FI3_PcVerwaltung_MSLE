@@ -1,0 +1,69 @@
+<UserControl x:Class="PCVerwaltung.RechnungView"
+
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+        Language="de-DE" Background="White">
+	<DockPanel Margin="10">
+		<StackPanel DockPanel.Dock="Top">
+			<TextBlock Text="Kunde"/>
+			<ComboBox x:Name="CmbKunde" DisplayMemberPath="Nachname" SelectionChanged="AuswahlGeaendert"/>
+			<TextBlock Text="PC" Margin="0,5,0,0"/>
+			<DockPanel>
+				<Button DockPanel.Dock="Right" Content="Übernehmen" Margin="5,0,0,0" Click="PcUebernehmen"/>
+				<ComboBox x:Name="CmbPc"/>
+			</DockPanel>
+			<TextBlock Text="Zahlungsart" Margin="0,5,0,0"/>
+			<ComboBox x:Name="CmbZahlung" SelectionChanged="AuswahlGeaendert"/>
+			<StackPanel x:Name="PnlFinanz" Orientation="Horizontal" Margin="0,5">
+				<TextBlock Text="Raten "/>
+				<TextBox x:Name="TxtRaten" Width="50" Text="12" TextChanged="TextGeaendert"/>
+				<TextBlock Text="  Zins % p. a. "/>
+				<TextBox x:Name="TxtZins" Width="50" Text="5,9" TextChanged="TextGeaendert"/>
+				<TextBlock Text="  Laufzeit (Monate) "/>
+				<TextBox x:Name="TxtLaufzeit" Width="50" Text="12" TextChanged="TextGeaendert"/>
+			</StackPanel>
+			<StackPanel Orientation="Horizontal">
+				<TextBlock Text="Rabatt % PRIME "/>
+				<TextBox x:Name="TxtPrime" Width="40"/>
+				<TextBlock Text="  STANDARD "/>
+				<TextBox x:Name="TxtStandard" Width="40"/>
+				<TextBlock Text="  LOW "/>
+				<TextBox x:Name="TxtLow" Width="40"/>
+				<Button Content="Rabatte speichern" Margin="10,0,0,0" Click="RabatteSpeichern"/>
+			</StackPanel>
+		</StackPanel>
+
+		<DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+			<StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+				<Button Content="+ Position" Click="PositionNeu"/>
+				<Button Content="Rechnung als PDF erstellen" Margin="5,0,0,0" Click="Erstellen"/>
+			</StackPanel>
+			<TextBlock x:Name="TxtInfo" Foreground="DarkRed" VerticalAlignment="Center"/>
+		</DockPanel>
+
+		<StackPanel DockPanel.Dock="Right" Width="330" Margin="10,10,0,0">
+			<ItemsControl x:Name="LstSummen">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate>
+						<DockPanel>
+							<TextBlock DockPanel.Dock="Right" Text="{Binding Betrag, StringFormat=C}"/>
+							<TextBlock Text="{Binding Text}"/>
+						</DockPanel>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+			<DataGrid x:Name="DgRaten" IsReadOnly="True" Margin="0,10,0,0" MaxHeight="300"/>
+		</StackPanel>
+
+		<DataGrid x:Name="DgPos" AutoGenerateColumns="False" CanUserAddRows="False" Margin="0,10,0,0">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Bezeichnung" Width="*" Binding="{Binding Bezeichnung}"/>
+				<DataGridTextColumn Header="Menge" Width="60" Binding="{Binding Menge}"/>
+				<DataGridTextColumn Header="Einzelpreis netto" Width="110" Binding="{Binding Einzelpreis, StringFormat=N2}"/>
+				<DataGridTextColumn Header="Gesamt" Width="100" IsReadOnly="True" Binding="{Binding Gesamt, StringFormat=C}"/>
+			</DataGrid.Columns>
+		</DataGrid>
+	</DockPanel>
+</UserControl>

@@ -16,11 +16,12 @@ namespace PCVerwaltung.Classes
         public string Ort { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public string Telefon { get; set; } = string.Empty;
+        public KundenRanking Ranking { get; set; } = KundenRanking.STANDARD;
 
-      
+
         public override string ToString()
         {
             return $"{Vorname} {Nachname}, {Strasse} {Hausnummer}, {PLZ} {Ort}, Email: {Email}, Tel: {Telefon}";
-        }   
+        }
     }
 }
