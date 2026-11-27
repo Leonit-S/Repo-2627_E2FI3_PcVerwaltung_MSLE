@@ -45,8 +45,10 @@ namespace PCVerwaltung
      
         private void OnMenuPcSystemAssemble(object sender, RoutedEventArgs e) => ContentHost.Content = new PcBuilderView();
 
-        private void OnMenuGenerateInvoice(object sender, RoutedEventArgs e) => ContentHost.Content = new PcBuilderView();
-
+      private void OnMenuGenerateInvoice(object sender, RoutedEventArgs e)
+{
+    ContentHost.Content = new RechnungView();
+}
         private void OnMenuMainboard(object sender, RoutedEventArgs e) => ContentHost.Content = new MainboardView();
         private void OnMenuCpu(object sender, RoutedEventArgs e) => ContentHost.Content = new CpuView();
         private void OnMenuRam(object sender, RoutedEventArgs e) => ContentHost.Content = new RamView();
